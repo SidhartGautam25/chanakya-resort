@@ -58,13 +58,13 @@ export default function FacilitiesSection() {
       <div className="max-w-7xl mx-auto space-y-12">
         {/* Section Heading */}
         <div className="text-center space-y-3">
-          <span className="text-[10px] font-extrabold tracking-[0.25em] text-accent-gold-dark uppercase block font-sans">
+          <span className="text-[10px] font-extrabold tracking-[0.25em] text-primary uppercase block font-sans">
             Luxury B&B Experience
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold font-serif text-primary tracking-tight">
             Main Facilities
           </h2>
-          <div className="w-16 h-[2px] bg-accent-gold mx-auto mt-4" />
+          <div className="w-16 h-[2px] bg-primary mx-auto mt-4" />
         </div>
 
         {/* Facilities Grid */}
@@ -77,7 +77,7 @@ export default function FacilitiesSection() {
                 className="bg-white rounded-3xl border border-black/[0.04] p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center space-y-4 group hover:-translate-y-1"
               >
                 {/* Icon Circle */}
-                <div className="w-14 h-14 rounded-2xl bg-bg-tan/30 flex items-center justify-center text-accent-gold-dark border border-black/[0.02] group-hover:bg-accent-gold group-hover:text-white transition-colors duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-bg-tan/30 flex items-center justify-center text-primary border border-black/[0.02] group-hover:bg-primary group-hover:text-white transition-colors duration-300">
                   <Icon className="w-6 h-6" />
                 </div>
 

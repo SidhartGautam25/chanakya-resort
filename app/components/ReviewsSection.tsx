@@ -48,13 +48,13 @@ export default function ReviewsSection() {
         
         {/* Section Heading */}
         <div className="text-center space-y-3">
-          <span className="text-[10px] font-extrabold tracking-[0.25em] text-accent-gold-dark uppercase block font-sans">
+          <span className="text-[10px] font-extrabold tracking-[0.25em] text-primary uppercase block font-sans">
             Guest Testimonials
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold font-serif text-primary tracking-tight">
             What Our Guests Say
           </h2>
-          <div className="w-16 h-[2px] bg-accent-gold mx-auto mt-4" />
+          <div className="w-16 h-[2px] bg-primary mx-auto mt-4" />
         </div>
 
         {/* Carousel Viewport */}
@@ -111,7 +111,7 @@ export default function ReviewsSection() {
                 key={idx}
                 onClick={() => setActiveIndex(idx)}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  activeIndex === idx ? "w-6 bg-accent-gold" : "w-2 bg-black/[0.15] hover:bg-black/35"
+                  activeIndex === idx ? "w-6 bg-primary" : "w-2 bg-black/[0.15] hover:bg-black/35"
                 }`}
                 title={`Go to slide ${idx + 1}`}
               />

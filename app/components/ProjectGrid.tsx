@@ -76,13 +76,13 @@ export default function ProjectGrid({ onOpenEnquiry }: ProjectGridProps) {
     <section id="projects-section" className="py-20 px-4 md:px-8 bg-bg-tan">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <span className="text-xs font-bold tracking-widest text-accent-gold-dark uppercase mb-2 block">
+          <span className="text-xs font-bold tracking-widest text-primary uppercase mb-2 block">
             {SITE.projectGrid.eyebrow}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold font-serif text-primary tracking-tight">
             {SITE.projectGrid.title}
           </h2>
-          <div className="w-16 h-1 bg-accent-gold mx-auto mt-4 rounded-full" />
+          <div className="w-16 h-1 bg-primary mx-auto mt-4 rounded-full" />
         </div>
 
         <div className="flex justify-center mb-12">

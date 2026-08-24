@@ -63,13 +63,13 @@ export default function ProjectCard({ project, onOpenEnquiry, newLaunchLogo }: P
           
           {/* Bed & Bath Summary */}
           <p className="text-xs text-text-muted text-center mb-3 pb-3 border-b border-black/[0.06] font-medium tracking-wide flex justify-center gap-4">
-            <span className="flex items-center gap-1"><BedDouble className="w-3.5 h-3.5 text-accent-gold" /> {project.bedType}</span>
-            <span className="flex items-center gap-1"><Bath className="w-3.5 h-3.5 text-accent-gold" /> {project.bathrooms}</span>
+            <span className="flex items-center gap-1"><BedDouble className="w-3.5 h-3.5 text-primary" /> {project.bedType}</span>
+            <span className="flex items-center gap-1"><Bath className="w-3.5 h-3.5 text-primary" /> {project.bathrooms}</span>
           </p>
 
           {/* Badge Tags list */}
           <div className="flex flex-wrap gap-2 justify-center mb-4">
-            <span className="px-2.5 py-1 rounded bg-accent-gold/10 border border-accent-gold/30 text-accent-gold-dark text-[9px] font-extrabold uppercase tracking-wider flex items-center gap-1">
+            <span className="px-2.5 py-1 rounded bg-primary/10 border border-primary/20 text-primary text-[9px] font-extrabold uppercase tracking-wider flex items-center gap-1">
               <Maximize2 className="w-2.5 h-2.5" />
               {project.size}
             </span>
@@ -79,7 +79,7 @@ export default function ProjectCard({ project, onOpenEnquiry, newLaunchLogo }: P
           <div className="space-y-2.5 mb-6 text-sm">
             <div className="flex justify-between items-center">
               <span className="font-bold text-primary">Starting Price :</span>
-              <span className="text-accent-gold-dark font-bold text-base">₹{project.startingPrice.toLocaleString("en-IN")} <span className="text-xs text-text-muted font-medium">/ night</span></span>
+              <span className="text-primary font-bold text-base">₹{project.startingPrice.toLocaleString("en-IN")} <span className="text-xs text-text-muted font-medium">/ night</span></span>
             </div>
           </div>
 
@@ -87,7 +87,7 @@ export default function ProjectCard({ project, onOpenEnquiry, newLaunchLogo }: P
           <ul className="space-y-2 mb-6 flex flex-col items-start w-full">
             {highlights.slice(0, 4).map((highlight, index) => (
               <li key={index} className="flex items-start text-xs font-semibold text-primary/80 w-full">
-                <ChevronRight className="w-3.5 h-3.5 text-accent-gold-dark mr-2 mt-0.5 flex-shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-primary mr-2 mt-0.5 flex-shrink-0" />
                 <span className="flex-1 text-left leading-normal">{highlight}</span>
               </li>
             ))}
@@ -97,7 +97,7 @@ export default function ProjectCard({ project, onOpenEnquiry, newLaunchLogo }: P
         {/* CTA Button */}
         <button
           onClick={() => onOpenEnquiry(project.name)}
-          className="w-full py-3 rounded-xl gold-gradient hover:gold-gradient-hover text-primary font-bold text-xs tracking-wider transition-all duration-300 shadow-md hover:scale-[1.02] cursor-pointer"
+          className="w-full py-3 rounded-xl bg-cta-primary hover:bg-cta-primary-hover text-white font-bold text-xs tracking-wider transition-all duration-300 shadow-md hover:scale-[1.02] cursor-pointer"
         >
           Book Now
         </button>
