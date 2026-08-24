@@ -117,6 +117,13 @@ export const SITE = {
       { label: "Family Deluxe Suites", enquiryLabel: "Family Deluxe Suites Enquiry" },
       { label: "Events & Dining", enquiryLabel: "Events & Dining Enquiry" },
     ],
+    carouselImages: [
+      "/hero/hero-image-1.avif",
+      "/hero/hero-image-2.jpg",
+      "/hero/hero-image-3.jpg",
+      "/hero/hero-image-4.jpg",
+    ],
+    slideDuration: 5000,
   },
 
   navigation: {
