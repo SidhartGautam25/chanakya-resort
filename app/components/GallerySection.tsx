@@ -55,7 +55,7 @@ export default function GallerySection() {
               className="object-cover"
               sizes="20vw"
             />
-            <div className="absolute inset-0 bg-[#eef2f0]/30" />
+            <div className="absolute inset-0 bg-footer-bg/30" />
           </div>
 
           {/* Center Main Image with Controls */}
@@ -96,7 +96,7 @@ export default function GallerySection() {
               className="object-cover"
               sizes="20vw"
             />
-            <div className="absolute inset-0 bg-[#eef2f0]/30" />
+            <div className="absolute inset-0 bg-footer-bg/30" />
           </div>
         </div>
 

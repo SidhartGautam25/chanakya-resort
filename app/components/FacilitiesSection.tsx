@@ -54,7 +54,7 @@ export default function FacilitiesSection() {
   if (facilities.length === 0) return null;
 
   return (
-    <section className="py-24 px-6 md:px-12 lg:px-24 bg-[#faf8f5] border-t border-black/[0.03]">
+    <section className="py-24 px-6 md:px-12 lg:px-24 bg-bg-tan border-t border-black/[0.03]">
       <div className="max-w-7xl mx-auto space-y-12">
         {/* Section Heading */}
         <div className="text-center space-y-3">

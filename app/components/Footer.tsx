@@ -83,7 +83,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#faf8f5] text-text-main py-20 px-6 md:px-12 lg:px-24 border-t border-primary/10">
+    <footer className="bg-bg-tan text-text-main py-20 px-6 md:px-12 lg:px-24 border-t border-primary/10">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         
         {/* Left Column: Contact details */}
@@ -178,8 +178,8 @@ export default function Footer() {
         </div>
 
         {/* Right Column: Contact form */}
-        <div className="lg:col-span-7 bg-[#f3f0eb]/50 border border-primary/5 rounded-3xl p-6 md:p-8 shadow-sm">
-          <div className="bg-[#fcfbfa] border border-black/[0.04] rounded-2xl p-6 space-y-6">
+        <div className="lg:col-span-7 bg-bg-light/50 border border-primary/5 rounded-3xl p-6 md:p-8 shadow-sm">
+          <div className="bg-bg-card border border-black/[0.04] rounded-2xl p-6 space-y-6">
             <div className="border-b border-black/[0.04] pb-4">
               <span className="block text-[10px] font-bold text-accent-gold-dark uppercase tracking-widest font-sans mb-1">
                 Get In Touch
@@ -206,7 +206,7 @@ export default function Footer() {
                   placeholder="First name"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full bg-[#f6f4ef] border border-black/[0.06] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold font-sans"
+                  className="w-full bg-bg-light/60 border border-black/[0.06] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold font-sans"
                 />
                 {/* Last Name */}
                 <input
@@ -214,7 +214,7 @@ export default function Footer() {
                   placeholder="Last name"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  className="w-full bg-[#f6f4ef] border border-black/[0.06] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold font-sans"
+                  className="w-full bg-bg-light/60 border border-black/[0.06] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold font-sans"
                 />
               </div>
 
@@ -225,7 +225,7 @@ export default function Footer() {
                   placeholder="Email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#f6f4ef] border border-black/[0.06] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold font-sans"
+                  className="w-full bg-bg-light/60 border border-black/[0.06] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold font-sans"
                 />
                 {/* Telephone */}
                 <input
@@ -233,7 +233,7 @@ export default function Footer() {
                   placeholder="Telephone"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full bg-[#f6f4ef] border border-black/[0.06] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold font-sans"
+                  className="w-full bg-bg-light/60 border border-black/[0.06] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold font-sans"
                 />
               </div>
 
@@ -243,7 +243,7 @@ export default function Footer() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={4}
-                className="w-full bg-[#f6f4ef] border border-black/[0.06] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold font-sans resize-none"
+                className="w-full bg-bg-light/60 border border-black/[0.06] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold font-sans resize-none"
               />
 
               {/* Captcha & Submit */}
@@ -252,7 +252,7 @@ export default function Footer() {
                   <span className="text-xs font-bold text-text-muted font-sans whitespace-nowrap">
                     Are you human?
                   </span>
-                  <div className="bg-[#f6f4ef] px-3.5 py-2 rounded-xl text-xs font-bold text-primary border border-black/[0.06] font-mono select-none">
+                  <div className="bg-bg-light/60 px-3.5 py-2 rounded-xl text-xs font-bold text-primary border border-black/[0.06] font-mono select-none">
                     {num1} + {num2} = ?
                   </div>
                   <input
@@ -260,7 +260,7 @@ export default function Footer() {
                     placeholder="Result"
                     value={captchaInput}
                     onChange={(e) => setCaptchaInput(e.target.value)}
-                    className="w-16 bg-[#f6f4ef] border border-black/[0.06] rounded-xl px-2 py-2 text-center text-xs text-primary focus:outline-none focus:border-accent-gold font-mono"
+                    className="w-16 bg-bg-light/60 border border-black/[0.06] rounded-xl px-2 py-2 text-center text-xs text-primary focus:outline-none focus:border-accent-gold font-mono"
                   />
                 </div>
 

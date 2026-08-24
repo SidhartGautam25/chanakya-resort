@@ -133,7 +133,7 @@ export default function GalleryPage() {
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex items-center gap-2 bg-[#f3f0eb] border border-black/[0.04] p-1.5 rounded-2xl self-start md:self-center">
+            <div className="flex items-center gap-2 bg-bg-light border border-black/[0.04] p-1.5 rounded-2xl self-start md:self-center">
               <button
                 onClick={() => setFilter("all")}
                 className={`px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
