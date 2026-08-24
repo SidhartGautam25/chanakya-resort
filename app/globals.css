@@ -68,15 +68,15 @@
   background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(61, 90, 82, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(61, 90, 82, 0.06);
+  border: 1px solid color-mix(in srgb, var(--primary) 8%, transparent);
+  box-shadow: 0 8px 32px 0 color-mix(in srgb, var(--primary) 6%, transparent);
 }
 
 .glass-card-light {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(61, 90, 82, 0.06);
+  border: 1px solid color-mix(in srgb, var(--primary) 6%, transparent);
 }
 
 .gold-gradient {
@@ -84,15 +84,15 @@
 }
 
 .gold-gradient-hover:hover {
-  background: linear-gradient(135deg, var(--accent-gold-dark) 0%, #8f7349 100%);
+  background: linear-gradient(135deg, var(--accent-gold-dark) 0%, color-mix(in srgb, var(--accent-gold-dark) 85%, black) 100%);
 }
 
 .hero-gradient {
   background: linear-gradient(
     135deg,
-    #e8f0ec 0%,
-    #f5f0e8 35%,
-    #eef4f1 70%,
-    #e2ebe6 100%
+    color-mix(in srgb, var(--primary) 10%, var(--bg-tan)) 0%,
+    color-mix(in srgb, var(--accent-gold) 10%, var(--bg-tan)) 35%,
+    color-mix(in srgb, var(--primary) 8%, var(--bg-tan)) 70%,
+    color-mix(in srgb, var(--primary) 12%, var(--bg-tan)) 100%
   );
 }
