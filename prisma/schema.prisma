@@ -7,40 +7,39 @@ generator client {
   engineType = "library"
 }
 
-model Project {
-  id          String   @id @default(uuid())
-  name        String   @unique
-  location    String
-  typology    String
-  price       String
-  image       String
-  possession  String?
-  tag1        String?
-  tag2        String?
-  highlights  Json
-  rera        String
-  reraId      String?
-  reraLabel   String?
-  reraQrImage String?  @db.Text
-  category    String   // "apartments" | "plots"
-  description String?  @db.Text
-  amenities   Json?
-  gallery     Json?
-  floorPlans  Json?
-  isNewLaunch Boolean  @default(false)
-  sortOrder   Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+model RoomType {
+  id            String   @id @default(uuid())
+  name          String   @unique
+  startingPrice Int
+  size          String
+  view          String
+  bedType       String
+  bathrooms     String
+  amenities     Json     // holds categorized list: popular, features, basic, media, bathroom
+  ratePlans     Json     // holds list of rate plans (cancellation, breakfast options, prices)
+  image         String   @db.Text
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
 
 model Lead {
-  id          String   @id @default(uuid())
-  projectName String
-  name        String
-  email       String
-  phone       String
-  message     String?
-  createdAt   DateTime @default(now())
+  id           String   @id @default(uuid())
+  roomTypeName String   @map("projectName")
+  name         String
+  email        String
+  phone        String
+  message      String?
+  createdAt    DateTime @default(now())
+}
+
+model HotelConfig {
+  id             String   @id @default("global")
+  address        String   @db.Text
+  templeDistance String   @db.Text
+  phone          String?
+  email          String?
+  updatedAt      DateTime @updatedAt
 }
 
 model PromoBanner {
@@ -57,3 +56,24 @@ model PromoBanner {
   newLaunchLogoUrl String?  @db.Text
   updatedAt        DateTime @updatedAt
 }
+
+model Facility {
+  id          String   @id @default(uuid())
+  title       String   @unique
+  description String   @db.Text
+  icon        String
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Review {
+  id          String   @id @default(uuid())
+  name        String
+  otherInfo   String?
+  description String   @db.Text
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+

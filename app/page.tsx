@@ -5,11 +5,13 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import PromoBanner from "./components/PromoBanner";
 import ProjectGrid from "./components/ProjectGrid";
-import DeveloperAbout from "./components/DeveloperAbout";
+import FacilitiesSection from "./components/FacilitiesSection";
+import GallerySection from "./components/GallerySection";
+import ReviewsSection from "./components/ReviewsSection";
 import Footer from "./components/Footer";
 import StickyWidgets from "./components/StickyWidgets";
 import EnquiryModal from "./components/EnquiryModal";
-import { projectsData } from "./data/projects";
+import { defaultRoomTypes } from "@/constants/default-room-types";
 
 export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -17,7 +19,7 @@ export default function Home() {
   const [hasOpened, setHasOpened] = useState(false);
 
   const handleOpenEnquiry = (projectName: string = "") => {
-    setModalProject(projectName || projectsData[0].name);
+    setModalProject(projectName || defaultRoomTypes[0].name);
     setIsModalOpen(true);
     setHasOpened(true);
   };
@@ -27,28 +29,16 @@ export default function Home() {
     setModalProject("");
   };
 
-  // 1. Initial trigger: Open the modal 5 seconds after page load
+  // 1. Initial trigger: Open the modal 5 seconds after page load (only 1 time)
   useEffect(() => {
     const timer = setTimeout(() => {
-      setModalProject(projectsData[0].name);
+      setModalProject(defaultRoomTypes[0].name);
       setIsModalOpen(true);
       setHasOpened(true);
     }, 5000);
 
     return () => clearTimeout(timer);
   }, []);
-
-  // 2. Subsequent triggers: Re-open the modal 10 seconds after it is closed
-  useEffect(() => {
-    if (!isModalOpen && hasOpened) {
-      const timer = setTimeout(() => {
-        setModalProject(projectsData[0].name);
-        setIsModalOpen(true);
-      }, 10000);
-
-      return () => clearTimeout(timer);
-    }
-  }, [isModalOpen, hasOpened]);
 
   return (
     <div className="relative min-h-screen flex flex-col font-sans bg-bg-tan">
@@ -64,8 +54,14 @@ export default function Home() {
       {/* Project Grid Listings */}
       <ProjectGrid onOpenEnquiry={handleOpenEnquiry} />
 
-      {/* Developer Information Section */}
-      <DeveloperAbout onOpenEnquiry={handleOpenEnquiry} />
+      {/* Main Facilities Section */}
+      <FacilitiesSection />
+
+      {/* Interior Gallery Preview Section */}
+      <GallerySection />
+
+      {/* Guest Reviews Section */}
+      <ReviewsSection />
 
       {/* Footer Details */}
       <Footer />

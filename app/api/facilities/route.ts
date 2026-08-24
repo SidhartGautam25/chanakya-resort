@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { projectController } from "@/lib/controllers/ProjectController";
+import { facilityController } from "@/lib/controllers/FacilityController";
 import { auth } from "@/auth";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return projectController.getProjects();
+  return facilityController.getFacilities();
 }
 
 export async function POST(req: NextRequest) {
@@ -13,5 +13,5 @@ export async function POST(req: NextRequest) {
   if (!session) {
     return NextResponse.json({ success: false, error: "Unauthorized access" }, { status: 401 });
   }
-  return projectController.createProject(req);
+  return facilityController.createFacility(req);
 }

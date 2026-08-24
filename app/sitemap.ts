@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { projectsData } from "@/app/data/projects";
-import { projectService } from "@/lib/services/ProjectService";
+import { defaultRoomTypes } from "@/constants/default-room-types";
+import { roomTypeService } from "@/lib/services/RoomTypeService";
 import { slugify } from "@/lib/utils/slugify";
 import { SITE } from "@/constants";
 
@@ -16,16 +16,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  let dbProjects: any[] = [];
+  let dbRooms: any[] = [];
   try {
-    dbProjects = await projectService.listProjects();
+    dbRooms = await roomTypeService.listRoomTypes();
   } catch (err) {
-    console.error("Failed to list projects for sitemap:", err);
+    console.error("Failed to list room types for sitemap:", err);
   }
 
   const processedSlugs = new Set<string>();
 
-  const addProjectUrl = (name: string, id: string) => {
+  const addRoomUrl = (name: string, id: string) => {
     const slug = slugify(name) || id;
     if (slug && !processedSlugs.has(slug)) {
       processedSlugs.add(slug);
@@ -38,12 +38,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   };
 
-  for (const project of dbProjects) {
-    addProjectUrl(project.name, project.id);
+  for (const room of dbRooms) {
+    addRoomUrl(room.name, room.id);
   }
 
-  for (const project of projectsData) {
-    addProjectUrl(project.name, project.id);
+  for (const room of defaultRoomTypes) {
+    addRoomUrl(room.name, room.id);
   }
 
   return routes;

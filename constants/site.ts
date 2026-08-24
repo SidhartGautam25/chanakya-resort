@@ -27,11 +27,12 @@ export const SITE = {
     countryCode: "91",
     email: "reservations@chanakyaresort.com",
     address: {
-      locality: "Lonavala",
-      region: "MH",
+      locality: "Gaya",
+      region: "Bihar",
       country: "IN",
-      full: "Lonavala, Maharashtra, India",
+      full: "KHATA No.- 2, KHESARA No.- 6, BHAG VARTMAN- 6, Sadar Hospital, Anchal Sadar Dhansir, Gaya, Bihar, India",
     },
+    templeDistance: "12.1 km drive to Mahabodhi Temple",
   },
 
   legal: {
@@ -49,12 +50,12 @@ export const SITE = {
   },
 
   seo: {
-    defaultTitle: "Chanakya Resort | Luxury Stay & Experiences in Lonavala",
+    defaultTitle: "Chanakya Resort | Hotel & Luxury Rooms in Gaya, Bihar",
     defaultDescription:
-      "Discover Chanakya Resort — a serene luxury retreat in Lonavala with premium suites, private villas, spa experiences, and curated dining. Book your escape today.",
+      "Discover Chanakya Resort — a serene premium retreat in Gaya near Sadar Hospital and 12.1 km from Mahabodhi Temple. Offering Deluxe AC rooms, Family suites, and exceptional service.",
     keywords:
-      "Chanakya Resort, luxury resort Lonavala, hill station resort, weekend getaway Maharashtra, resort booking, spa resort, family resort, honeymoon resort Lonavala",
-    priceRange: "₹8,000 - ₹45,000 per night",
+      "Chanakya Resort Gaya, hotel in Gaya, hotel near Mahabodhi Temple, resort booking Gaya, family room Gaya, Bodhgaya hotel, deluxe room Gaya",
+    priceRange: "₹2,100 - ₹6,375 per night",
     locale: "en_IN",
     schemaType: "Resort" as const,
   },
@@ -93,66 +94,66 @@ export const SITE = {
 
   hero: {
     eyebrow: "SERENE ESCAPES. TIMELESS COMFORT.",
-    headline: "Luxury Retreat at Chanakya Resort",
+    headline: "Premium Rooms at Chanakya Resort",
     subheadline:
-      "Unwind in nature's embrace with premium suites, private villas, and world-class amenities. Starting from ₹8,000* per night. Your perfect getaway awaits.",
-    startingPrice: "₹8,000*",
+      "Unwind in Gaya with our modern, fully-equipped rooms and suites located near Mahabodhi Temple. Starting from ₹2,100* per night. Your perfect stay awaits.",
+    startingPrice: "₹2,100*",
     features: [
-      { icon: "map", label: "Scenic Location" },
-      { icon: "sparkles", label: "Curated Experiences" },
+      { icon: "map", label: "Central Gaya Location" },
+      { icon: "sparkles", label: "Premium Comfort" },
       { icon: "shield", label: "Trusted Hospitality" },
-      { icon: "tag", label: "Seasonal Offers" },
+      { icon: "tag", label: "Best Rates Guaranteed" },
     ],
     ctaButtons: [
       { label: "Book Your Stay", enquiryLabel: "Book Your Stay" },
-      { label: "View Packages", enquiryLabel: "View Packages" },
+      { label: "View Rooms", enquiryLabel: "View Rooms" },
       { label: "Download Brochure", enquiryLabel: "Download Brochure" },
     ],
-    locationsTitle: "Explore Our Signature Experiences",
+    locationsTitle: "Explore Our Accommodations",
     locations: [
-      { label: "Luxury Suites", enquiryLabel: "Luxury Suites Enquiry" },
-      { label: "Private Villas", enquiryLabel: "Private Villas Enquiry" },
-      { label: "Spa & Wellness", enquiryLabel: "Spa & Wellness Enquiry" },
-      { label: "Fine Dining", enquiryLabel: "Fine Dining Enquiry" },
-      { label: "Events & Weddings", enquiryLabel: "Events & Weddings Enquiry" },
+      { label: "Deluxe AC Rooms", enquiryLabel: "Deluxe AC Rooms Enquiry" },
+      { label: "Twin Deluxe Rooms", enquiryLabel: "Twin Deluxe Rooms Enquiry" },
+      { label: "Standard Rooms", enquiryLabel: "Standard Rooms Enquiry" },
+      { label: "Family Deluxe Suites", enquiryLabel: "Family Deluxe Suites Enquiry" },
+      { label: "Events & Dining", enquiryLabel: "Events & Dining Enquiry" },
     ],
   },
 
   navigation: {
     home: "Home",
-    projects: "Our Offerings",
+    projects: "Our Rooms",
     contact: "Contact Us",
     backToHome: "Back to Home",
   },
 
   projectGrid: {
-    eyebrow: "Our Offerings",
-    title: "Discover Experiences at Chanakya Resort",
+    eyebrow: "Our Accommodations",
+    title: "Discover Rooms & Suites at Chanakya Resort",
     tabs: {
-      all: "All Offerings",
-      apartments: "Luxury Suites",
-      plots: "Private Villas",
+      all: "All Rooms",
+      apartments: "Deluxe & Suites",
+      plots: "Standard Rooms",
     },
   },
 
   promoBanner: {
     imageUrl: "",
-    sec1Title: "Premium Suites & Villas",
-    sec1Sub: "Starting At ₹8,000*",
-    sec2Title: "Nestled In Nature",
-    sec2Sub: "Lonavala Hills",
-    sec3Title: "Curated For You",
-    sec3Sub: "Wellness & Dining",
-    sec4Title: "Limited Season",
-    sec4Sub: "Special Packages",
+    sec1Title: "Deluxe AC Rooms",
+    sec1Sub: "Starting At ₹2,100*",
+    sec2Title: "Sadar Hospital, Gaya",
+    sec2Sub: "12.1 km to Mahabodhi Temple",
+    sec3Title: "Premium Comfort",
+    sec3Sub: "Free Wi-Fi & Services",
+    sec4Title: "Best Price Guarantee",
+    sec4Sub: "Book Direct & Save",
   },
 
   about: {
     eyebrow: "Our Story",
     title: "About Chanakya Resort",
     paragraphs: [
-      "Chanakya Resort is a sanctuary where lush landscapes meet refined hospitality. Nestled in the serene hills of Lonavala, our retreat offers thoughtfully designed accommodations, immersive wellness experiences, and warm service that makes every guest feel at home.",
-      "From intimate couple getaways to family celebrations and corporate retreats, Chanakya Resort blends modern comfort with the timeless charm of the Western Ghats — creating memories that linger long after you leave.",
+      "Chanakya Resort is a sanctuary where convenience meets exceptional hospitality. Located in the heart of Gaya, Bihar, near Sadar Hospital and a short 12.1 km drive from the world-famous Mahabodhi Temple in Bodhgaya, our hotel offers beautifully designed room types and modern amenities to ensure a comfortable stay.",
+      "From deluxe AC options with premium bathrooms to spacious family suites, Chanakya Resort provides the perfect resting place for pilgrims, tourists, and business guests alike. We combine modern amenities with warm, dedicated service to make your stay memorable.",
     ],
     callLabel: "Talk to Reservations",
   },

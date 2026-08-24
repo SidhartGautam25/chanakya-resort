@@ -1,36 +1,66 @@
 import { prisma } from "../lib/db";
 import dotenv from "dotenv";
-import { defaultProjects } from "../constants/default-projects";
+import { defaultRoomTypes } from "../constants/default-room-types";
+import { defaultFacilities } from "../constants/default-facilities";
+import { defaultReviews } from "../constants/default-reviews";
 
 dotenv.config();
 
 async function main() {
-  console.log("Seeding database with default listings...");
+  console.log("Seeding database with default room types...");
 
-  for (const project of defaultProjects) {
-    await prisma.project.upsert({
-      where: { id: project.id },
+  for (const room of defaultRoomTypes) {
+    await prisma.roomType.upsert({
+      where: { id: room.id },
       update: {},
       create: {
-        id: project.id,
-        name: project.name,
-        location: project.location,
-        typology: project.typology,
-        price: project.price,
-        image: project.image,
-        possession: project.possession || null,
-        tag1: project.tag1 || null,
-        tag2: project.tag2 || null,
-        highlights: project.highlights,
-        rera: project.rera,
-        category: project.category,
-        isNewLaunch: project.isNewLaunch || false,
-        sortOrder: project.sortOrder || 0,
+        id: room.id,
+        name: room.name,
+        startingPrice: room.startingPrice,
+        size: room.size,
+        view: room.view,
+        bedType: room.bedType,
+        bathrooms: room.bathrooms,
+        image: room.image,
+        amenities: room.amenities as any,
+        ratePlans: room.ratePlans as any,
+        sortOrder: room.sortOrder || 0,
       },
     });
   }
+  console.log(`Seeded ${defaultRoomTypes.length} room types.`);
 
-  console.log(`Seeded ${defaultProjects.length} listings.`);
+  console.log("Seeding database with default facilities...");
+  for (const facility of defaultFacilities) {
+    await prisma.facility.upsert({
+      where: { title: facility.title },
+      update: {},
+      create: {
+        id: facility.id,
+        title: facility.title,
+        description: facility.description,
+        icon: facility.icon,
+        sortOrder: facility.sortOrder,
+      },
+    });
+  }
+  console.log(`Seeded ${defaultFacilities.length} facilities.`);
+
+  console.log("Seeding database with default reviews...");
+  for (const review of defaultReviews) {
+    await prisma.review.upsert({
+      where: { id: review.id },
+      update: {},
+      create: {
+        id: review.id,
+        name: review.name,
+        otherInfo: review.otherInfo,
+        description: review.description,
+        sortOrder: review.sortOrder,
+      },
+    });
+  }
+  console.log(`Seeded ${defaultReviews.length} reviews.`);
 }
 
 main()

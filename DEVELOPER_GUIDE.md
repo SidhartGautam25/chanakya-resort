@@ -75,16 +75,16 @@ pnpm install
 ```
 
 ### Step 2: Initialize / Push Database Schema
-To prepare your database tables (`Project`, `Lead`, `PromoBanner`) without creating manual migrations:
+To prepare your database tables (`RoomType`, `Lead`, `HotelConfig`, `PromoBanner`) without creating manual migrations:
 ```bash
 pnpm prisma db push
 ```
 
 > [!IMPORTANT]
-> The database URL and FTP server in the default `.env` point to live production environments from an earlier project. Do not overwrite, wipe, or push modifications to it until you have updated `.env` to target your new/staging database.
+> The database URL and FTP server in the default `.env` point to live production environments. Do not overwrite, wipe, or push modifications to it until you have updated `.env` to target your new/staging database.
 
 ### Step 3: Run Seed Data (Optional)
-If you want to seed the database with initial developer mock data (e.g. Godrej projects list):
+If you want to seed the database with initial resort room types from the static configurations (`constants/default-room-types.ts`):
 ```bash
 pnpm prisma db seed
 ```
@@ -194,10 +194,11 @@ pnpm tsx scripts/test-leadrat.ts
 
 ## 9. Next.js Route Reference
 
-- `/` - Landing & Project Showcase page.
-- `/admin` - Dashboard main page (Project list, upload banner, view leads).
+- `/` - Landing & Resort Room Showcase page.
+- `/admin` - Dashboard main page (Leads list, room types editor, configs, promos).
 - `/admin/login` - Admin Authentication form.
 - `/api/leads` - Endpoint for submitting contact form leads.
-- `/api/projects` - Project CRUD endpoint.
+- `/api/room-types` - Room type CRUD endpoint.
+- `/api/hotel-config` - Hotel configurations endpoint.
 - `/api/promo-banner` - Top Promotional banner upload / info endpoint.
 - `/assets/[filename]` - Virtual FTP asset routing endpoint.

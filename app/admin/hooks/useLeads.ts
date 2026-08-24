@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 export interface LeadData {
   id: string;
-  projectName: string;
+  roomTypeName: string;
   name: string;
   email: string;
   phone: string;

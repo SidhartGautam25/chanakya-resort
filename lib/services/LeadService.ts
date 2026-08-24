@@ -13,7 +13,7 @@ export class LeadService {
   }
 
   async createLead(data: {
-    projectName: string;
+    roomTypeName: string;
     name: string;
     email: string;
     phone: string;
@@ -21,7 +21,7 @@ export class LeadService {
   }): Promise<Lead> {
     if (!data.name.trim()) throw new Error("Name is required.");
     if (!data.phone.trim()) throw new Error("Phone number is required.");
-    if (!data.projectName.trim()) throw new Error("Project selection is required.");
+    if (!data.roomTypeName.trim()) throw new Error("Room selection is required.");
 
     if (data.email && data.email.trim()) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

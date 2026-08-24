@@ -5,9 +5,9 @@ import { Users, FileText, Home, Layers } from "lucide-react";
 
 interface DashboardStatsProps {
   totalLeads: number;
-  totalProjects: number;
-  apartmentsCount: number;
-  plotsCount: number;
+  totalProjects: number; // Represents totalRoomTypes
+  apartmentsCount: number; // Represents deluxeCount
+  plotsCount: number; // Represents standardCount
 }
 
 export default function DashboardStats({
@@ -18,25 +18,25 @@ export default function DashboardStats({
 }: DashboardStatsProps) {
   const stats = [
     {
-      label: "Total Leads",
+      label: "Total Booking Leads",
       value: totalLeads,
       icon: Users,
       color: "bg-blue-500/10 text-blue-500 border-blue-500/20",
     },
     {
-      label: "Total Projects",
+      label: "Active Room Types",
       value: totalProjects,
       icon: Layers,
       color: "bg-accent-gold/15 text-accent-gold-dark border-accent-gold/30",
     },
     {
-      label: "Apartment Developments",
+      label: "Deluxe & Suites",
       value: apartmentsCount,
       icon: Home,
       color: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
     },
     {
-      label: "Plotted Estates",
+      label: "Standard Rooms",
       value: plotsCount,
       icon: FileText,
       color: "bg-amber-500/10 text-amber-600 border-amber-500/20",

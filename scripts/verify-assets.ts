@@ -12,22 +12,26 @@ async function main() {
 
   // 1. Fetch all asset references from Database
   console.log("\n[1/3] Fetching image references from database...");
-  const projects = await prisma.project.findMany();
+  const rooms = await prisma.roomType.findMany();
   
   const dbImages = new Set<string>();
   
-  for (const project of projects) {
-    if (project.image) dbImages.add(path.basename(project.image));
-    if (project.reraQrImage) dbImages.add(path.basename(project.reraQrImage));
-    
-    const gallery = (project.gallery as string[]) || [];
-    for (const img of gallery) {
-      if (img) dbImages.add(path.basename(img));
-    }
-    
-    const floorPlans = (project.floorPlans as any[]) || [];
-    for (const fp of floorPlans) {
-      if (fp && fp.image) dbImages.add(path.basename(fp.image));
+  for (const room of rooms) {
+    if (room.image) {
+      if (room.image.startsWith("[")) {
+        try {
+          const parsed = JSON.parse(room.image);
+          if (Array.isArray(parsed)) {
+            for (const img of parsed) {
+              if (img) dbImages.add(path.basename(img));
+            }
+          }
+        } catch (e) {
+          dbImages.add(path.basename(room.image));
+        }
+      } else {
+        dbImages.add(path.basename(room.image));
+      }
     }
   }
 

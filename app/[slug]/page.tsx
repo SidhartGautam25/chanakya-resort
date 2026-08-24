@@ -1,7 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { projectService } from "@/lib/services/ProjectService";
-import { projectsData } from "@/app/data/projects";
+import { roomTypeService } from "@/lib/services/RoomTypeService";
+import { defaultRoomTypes } from "@/constants/default-room-types";
 import ProjectDetailsClient from "./ProjectDetailsClient";
 import { slugify } from "@/lib/utils/slugify";
 import { SITE, getSiteUrl } from "@/constants";
@@ -13,26 +13,26 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
 
-  let dbProject = null;
+  let dbRoom = null;
   try {
-    const dbProjects = await projectService.listProjects();
-    dbProject = dbProjects.find((p) => slugify(p.name) === slug || p.id === slug) || null;
+    const list = await roomTypeService.listRoomTypes();
+    dbRoom = list.find((p) => slugify(p.name) === slug || p.id === slug) || null;
   } catch (err) {
     console.error("Database fetch failed in generateMetadata:", err);
   }
 
-  const project = dbProject || projectsData.find((p) => slugify(p.name) === slug || p.id === slug);
+  const room = dbRoom || defaultRoomTypes.find((p) => slugify(p.name) === slug || p.id === slug);
 
-  if (!project) {
+  if (!room) {
     return {
       title: `Not Found | ${SITE.brand.shortName}`,
-      description: "The requested listing details could not be found.",
+      description: "The requested room details could not be found.",
     };
   }
 
-  const projectTitle = `${project.name} | ${SITE.brand.name}`;
-  const projectDesc = `Discover pricing, amenities, and details of ${project.name} at ${project.location} by ${SITE.brand.name}.`;
-  const projectKeywords = `${project.name}, ${project.name} ${SITE.contact.address.locality}, ${SITE.brand.name} ${project.name}, ${project.name} price, ${project.name} booking, ${SITE.brand.name}`;
+  const projectTitle = `${room.name} | ${SITE.brand.name}`;
+  const projectDesc = `Discover rate plans, amenities, and details of ${room.name} at ${SITE.brand.name} in Gaya.`;
+  const projectKeywords = `${room.name}, ${room.name} Gaya, ${SITE.brand.name} ${room.name}, ${room.name} price, ${room.name} booking`;
 
   return {
     title: projectTitle,
@@ -48,10 +48,10 @@ export async function generateMetadata({ params }: PageProps) {
       siteName: SITE.brand.name,
       images: [
         {
-          url: project.image || SITE.assets.logoOfficial,
+          url: room.image || SITE.assets.logoOfficial,
           width: 800,
           height: 600,
-          alt: `${project.name}`,
+          alt: `${room.name}`,
         },
       ],
       locale: SITE.seo.locale,
@@ -63,55 +63,14 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
 
-  let dbProject: any = null;
+  let room: any = null;
   try {
-    const dbProjects = await projectService.listProjects();
-    dbProject = dbProjects.find((p) => slugify(p.name) === slug || p.id === slug) || null;
+    room = await roomTypeService.getRoomType(slug);
   } catch (err) {
     console.error("Database fetch failed in Page component:", err);
   }
 
-  const project = dbProject
-    ? {
-        id: dbProject.id,
-        name: dbProject.name,
-        location: dbProject.location,
-        typology: dbProject.typology,
-        price: dbProject.price,
-        image: dbProject.image,
-        possession: dbProject.possession || undefined,
-        tag1: dbProject.tag1 || undefined,
-        tag2: dbProject.tag2 || undefined,
-        highlights: Array.isArray(dbProject.highlights)
-          ? dbProject.highlights
-          : typeof dbProject.highlights === "string"
-            ? JSON.parse(dbProject.highlights)
-            : [],
-        rera: dbProject.rera,
-        reraId: dbProject.reraId || undefined,
-        reraLabel: dbProject.reraLabel || undefined,
-        reraQrImage: dbProject.reraQrImage || undefined,
-        category: dbProject.category,
-        description: dbProject.description || undefined,
-        amenities: Array.isArray(dbProject.amenities)
-          ? dbProject.amenities
-          : typeof dbProject.amenities === "string"
-            ? JSON.parse(dbProject.amenities)
-            : [],
-        gallery: Array.isArray(dbProject.gallery)
-          ? dbProject.gallery
-          : typeof dbProject.gallery === "string"
-            ? JSON.parse(dbProject.gallery)
-            : [],
-        floorPlans: Array.isArray(dbProject.floorPlans)
-          ? dbProject.floorPlans
-          : typeof dbProject.floorPlans === "string"
-            ? JSON.parse(dbProject.floorPlans)
-            : [],
-      }
-    : projectsData.find((p) => slugify(p.name) === slug || p.id === slug);
-
-  if (!project) {
+  if (!room) {
     notFound();
   }
 
@@ -123,29 +82,29 @@ export default async function ProjectPage({ params }: PageProps) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LodgingBusiness",
-            name: `${project.name} | ${SITE.brand.name}`,
-            image: project.image
-              ? project.image.startsWith("http")
-                ? project.image
-                : getSiteUrl(project.image)
+            name: `${room.name} | ${SITE.brand.name}`,
+            image: room.image
+              ? room.image.startsWith("http")
+                ? room.image
+                : getSiteUrl(room.image)
               : undefined,
             url: getSiteUrl(slug),
             address: {
               "@type": "PostalAddress",
-              addressLocality: project.location || SITE.contact.address.locality,
+              addressLocality: SITE.contact.address.locality,
               addressRegion: SITE.contact.address.region,
               addressCountry: SITE.contact.address.country,
             },
-            description: `Explore pricing, amenities, and details of ${project.name} at ${project.location}.`,
+            description: `Explore rate plans, amenities, and details of ${room.name}.`,
             offers: {
               "@type": "Offer",
               priceCurrency: "INR",
-              price: project.price || undefined,
+              price: room.startingPrice || undefined,
             },
           }),
         }}
       />
-      <ProjectDetailsClient project={project} />
+      <ProjectDetailsClient project={room} />
     </div>
   );
 }

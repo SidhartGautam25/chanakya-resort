@@ -23,7 +23,7 @@ export class LeadController {
       const body = await req.json();
       
       const lead = await this.service.createLead({
-        projectName: body.projectName || body.project,
+        roomTypeName: body.roomTypeName || body.projectName || body.project || "",
         name: body.name,
         email: body.email,
         phone: body.phone,

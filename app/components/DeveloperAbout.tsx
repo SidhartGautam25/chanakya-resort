@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { projectsData } from "../data/projects";
+import React, { useState, useEffect } from "react";
+import { defaultRoomTypes } from "@/constants/default-room-types";
 import { SITE, getTelLink } from "@/constants";
 
 interface DeveloperAboutProps {
@@ -9,17 +9,36 @@ interface DeveloperAboutProps {
 }
 
 export default function DeveloperAbout({ onOpenEnquiry }: DeveloperAboutProps) {
+  const [rooms, setRooms] = useState<any[]>(defaultRoomTypes);
+  
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     message: "",
-    project: projectsData[0]?.name || "",
+    project: defaultRoomTypes[0]?.name || "",
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState("");
+
+  // Load active rooms from backend if available
+  useEffect(() => {
+    async function fetchRooms() {
+      try {
+        const res = await fetch("/api/room-types");
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+          setRooms(json.data);
+          setFormData((prev) => ({ ...prev, project: json.data[0].name }));
+        }
+      } catch (err) {
+        console.warn("Failed to load room types for about form:", err);
+      }
+    }
+    fetchRooms();
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -43,7 +62,7 @@ export default function DeveloperAbout({ onOpenEnquiry }: DeveloperAboutProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          projectName: formData.project,
+          roomTypeName: formData.project,
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
@@ -62,7 +81,7 @@ export default function DeveloperAbout({ onOpenEnquiry }: DeveloperAboutProps) {
         email: "",
         phone: "",
         message: "",
-        project: projectsData[0]?.name || "",
+        project: rooms[0]?.name || "",
       });
     } catch (err: any) {
       setError(err.message || "An unexpected error occurred.");
@@ -142,9 +161,9 @@ export default function DeveloperAbout({ onOpenEnquiry }: DeveloperAboutProps) {
                     onChange={handleChange}
                     className="w-full bg-bg-tan border border-primary/15 rounded-lg px-3.5 py-2.5 text-xs focus:outline-none focus:border-primary text-text-main"
                   >
-                    {projectsData.map((proj) => (
-                      <option key={proj.id} value={proj.name}>
-                        {proj.name}
+                    {rooms.map((room) => (
+                      <option key={room.id} value={room.name}>
+                        {room.name}
                       </option>
                     ))}
                   </select>

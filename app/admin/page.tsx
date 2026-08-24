@@ -10,12 +10,14 @@ import ProjectsList from "./components/ProjectsList";
 import ProjectFormModal from "./components/ProjectFormModal";
 import PromoBannerForm from "./components/PromoBannerForm";
 import LaunchLogoForm from "./components/LaunchLogoForm";
-import { Layers, Users, LogOut, Sliders, Info, XCircle, Award } from "lucide-react";
+import FacilitiesList from "./components/FacilitiesList";
+import ReviewsList from "./components/ReviewsList";
+import { Layers, Users, LogOut, Sliders, Info, XCircle, Award, Sparkles, MessageSquare } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 export default function AdminDashboard() {
   // Tab State
-  const [activeTab, setActiveTab] = useState<"leads" | "projects" | "banner" | "logo">("leads");
+  const [activeTab, setActiveTab] = useState<"leads" | "projects" | "banner" | "logo" | "facilities" | "reviews">("leads");
 
   // Project Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -94,8 +96,12 @@ export default function AdminDashboard() {
   };
 
   // Derived statistics metrics
-  const apartmentsCount = projects.filter((p: any) => p.category === "apartments").length;
-  const plotsCount = projects.filter((p: any) => p.category === "plots").length;
+  const apartmentsCount = projects.filter((p: any) =>
+    p.name.toLowerCase().includes("deluxe") ||
+    p.name.toLowerCase().includes("suite") ||
+    p.name.toLowerCase().includes("family")
+  ).length;
+  const plotsCount = projects.length - apartmentsCount;
 
   // Render Dashboard
   return (
@@ -136,7 +142,7 @@ export default function AdminDashboard() {
               }`}
             >
               <Layers className="w-4 h-4" />
-              <span>Project Listings</span>
+              <span>Room Types</span>
             </button>
 
             <button
@@ -162,6 +168,30 @@ export default function AdminDashboard() {
               <Award className="w-4 h-4" />
               <span>Launch Logo</span>
             </button>
+
+            <button
+              onClick={() => setActiveTab("facilities")}
+              className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-bold tracking-wide transition-all cursor-pointer ${
+                activeTab === "facilities"
+                  ? "bg-accent-gold text-primary shadow-lg"
+                  : "text-white/70 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Resort Facilities</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("reviews")}
+              className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-bold tracking-wide transition-all cursor-pointer ${
+                activeTab === "reviews"
+                  ? "bg-accent-gold text-primary shadow-lg"
+                  : "text-white/70 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>Guest Reviews</span>
+            </button>
           </nav>
         </div>
 
@@ -184,7 +214,7 @@ export default function AdminDashboard() {
               Management Dashboard
             </h1>
             <p className="text-xs text-text-muted mt-1 leading-relaxed">
-              Track customer enquiries and configure premium property listings.
+              Track customer enquiries and configure luxury room types.
             </p>
           </div>
         </div>
@@ -220,6 +250,10 @@ export default function AdminDashboard() {
             />
           ) : activeTab === "banner" ? (
             <PromoBannerForm />
+          ) : activeTab === "facilities" ? (
+            <FacilitiesList />
+          ) : activeTab === "reviews" ? (
+            <ReviewsList />
           ) : (
             <LaunchLogoForm />
           )}

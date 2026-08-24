@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import ProjectCard, { ProjectCardSkeleton } from "./ProjectCard";
-import { projectsData, Project } from "../data/projects";
+import { defaultRoomTypes, RoomType } from "@/constants/default-room-types";
 import { SITE } from "@/constants";
 
 interface ProjectGridProps {
@@ -11,39 +11,36 @@ interface ProjectGridProps {
 
 export default function ProjectGrid({ onOpenEnquiry }: ProjectGridProps) {
   const [activeTab, setActiveTab] = useState<"all" | "apartments" | "plots">("all");
-  const [projects, setProjects] = useState<Project[]>([]);
+  const [projects, setProjects] = useState<RoomType[]>([]);
   const [newLaunchLogo, setNewLaunchLogo] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadProjects() {
       try {
-        const res = await fetch("/api/projects");
+        const res = await fetch("/api/room-types");
         const json = await res.json();
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          const mapped: Project[] = json.data.map((p: any) => ({
+          const mapped: RoomType[] = json.data.map((p: any) => ({
             id: p.id,
             name: p.name,
-            location: p.location,
-            typology: p.typology,
-            price: p.price,
+            startingPrice: p.startingPrice,
+            size: p.size,
+            view: p.view,
+            bedType: p.bedType,
+            bathrooms: p.bathrooms,
             image: p.image,
-            possession: p.possession || undefined,
-            tag1: p.tag1 || undefined,
-            tag2: p.tag2 || undefined,
-            highlights: p.highlights,
-            rera: p.rera,
-            category: p.category,
-            isNewLaunch: p.isNewLaunch,
+            amenities: p.amenities,
+            ratePlans: p.ratePlans,
             sortOrder: p.sortOrder,
           }));
           setProjects(mapped);
         } else {
-          setProjects(projectsData);
+          setProjects(defaultRoomTypes);
         }
       } catch (err) {
-        console.warn("Failed to load projects from API, falling back to static data:", err);
-        setProjects(projectsData);
+        console.warn("Failed to load room types from API, falling back to static data:", err);
+        setProjects(defaultRoomTypes);
       } finally {
         setLoading(false);
       }
@@ -67,7 +64,12 @@ export default function ProjectGrid({ onOpenEnquiry }: ProjectGridProps) {
 
   const filteredProjects = projects.filter((project) => {
     if (activeTab === "all") return true;
-    return project.category === activeTab;
+    const isDeluxeOrSuite =
+      project.name.toLowerCase().includes("deluxe") ||
+      project.name.toLowerCase().includes("suite") ||
+      project.name.toLowerCase().includes("family");
+    if (activeTab === "apartments") return isDeluxeOrSuite;
+    return !isDeluxeOrSuite;
   });
 
   return (
@@ -118,7 +120,7 @@ export default function ProjectGrid({ onOpenEnquiry }: ProjectGridProps) {
             : filteredProjects.map((project) => (
                 <ProjectCard
                   key={project.id}
-                  project={project}
+                  project={project as any}
                   onOpenEnquiry={onOpenEnquiry}
                   newLaunchLogo={newLaunchLogo}
                 />

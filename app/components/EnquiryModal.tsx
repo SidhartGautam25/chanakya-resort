@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { projectsData } from "../data/projects";
+import { defaultRoomTypes } from "@/constants/default-room-types";
 import { SITE } from "@/constants";
 
 interface EnquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
-  defaultProject?: string;
+  defaultProject?: string; // maintains naming for caller compatibility
 }
 
 export default function EnquiryModal({ isOpen, onClose, defaultProject = "" }: EnquiryModalProps) {
@@ -16,52 +16,52 @@ export default function EnquiryModal({ isOpen, onClose, defaultProject = "" }: E
     email: "",
     phone: "",
     message: "",
-    project: "",
+    project: "", // maps to roomTypeName
   });
 
-  const [projectsList, setProjectsList] = useState<any[]>([]);
+  const [roomTypesList, setRoomTypesList] = useState<any[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    async function fetchProjects() {
+    async function fetchRoomTypes() {
       try {
-        const res = await fetch("/api/projects");
+        const res = await fetch("/api/room-types");
         const json = await res.json();
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          setProjectsList(json.data);
+          setRoomTypesList(json.data);
         } else {
-          setProjectsList(projectsData);
+          setRoomTypesList(defaultRoomTypes);
         }
       } catch (err) {
-        console.warn("Failed to fetch projects for modal dropdown:", err);
-        setProjectsList(projectsData);
+        console.warn("Failed to fetch room types for modal dropdown:", err);
+        setRoomTypesList(defaultRoomTypes);
       }
     }
-    fetchProjects();
+    fetchRoomTypes();
   }, []);
 
   useEffect(() => {
     if (isOpen) {
-      const allProjects = projectsList.length > 0 ? projectsList : projectsData;
-      const isValidProject = allProjects.some((p) => p.name === defaultProject);
+      const allRooms = roomTypesList.length > 0 ? roomTypesList : defaultRoomTypes;
+      const isValidRoom = allRooms.some((p) => p.name === defaultProject);
 
       setFormData((prev) => {
-        const finalProject = defaultProject
-          ? isValidProject
+        const finalRoom = defaultProject
+          ? isValidRoom
             ? defaultProject
-            : allProjects.length > 0
-              ? allProjects[0].name
+            : allRooms.length > 0
+              ? allRooms[0].name
               : ""
-          : prev.project || (allProjects.length > 0 ? allProjects[0].name : "");
+          : prev.project || (allRooms.length > 0 ? allRooms[0].name : "");
 
         const finalMessage =
-          defaultProject && !isValidProject ? `Request for: ${defaultProject}` : prev.message;
+          defaultProject && !isValidRoom ? `Request for: ${defaultProject}` : prev.message;
 
         return {
           ...prev,
-          project: finalProject,
+          project: finalRoom,
           message: finalMessage,
         };
       });
@@ -70,7 +70,7 @@ export default function EnquiryModal({ isOpen, onClose, defaultProject = "" }: E
       setIsSuccess(false);
       setError("");
     }
-  }, [isOpen, defaultProject, projectsList]);
+  }, [isOpen, defaultProject, roomTypesList]);
 
   if (!isOpen) return null;
 
@@ -79,7 +79,7 @@ export default function EnquiryModal({ isOpen, onClose, defaultProject = "" }: E
     setError("");
 
     if (!name.trim()) return setError("Please enter your Name.");
-    if (!formData.project) return setError("Please select a Project of Interest.");
+    if (!formData.project) return setError("Please select a Room of Interest.");
     if (!formData.phone.trim() || formData.phone.replace(/\D/g, "").length < 10) {
       return setError("Please enter a valid 10-digit Phone Number.");
     }
@@ -91,7 +91,7 @@ export default function EnquiryModal({ isOpen, onClose, defaultProject = "" }: E
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          projectName: formData.project,
+          roomTypeName: formData.project,
           name: name.trim(),
           email: formData.email,
           phone: formData.phone,
@@ -216,7 +216,7 @@ export default function EnquiryModal({ isOpen, onClose, defaultProject = "" }: E
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-bold text-text-muted">Project of Interest*</label>
+              <label className="block text-xs font-bold text-text-muted">Room of Interest*</label>
               <div className="relative">
                 <select
                   name="project"
@@ -226,9 +226,9 @@ export default function EnquiryModal({ isOpen, onClose, defaultProject = "" }: E
                   required
                 >
                   <option value="" disabled>
-                    Select Project
+                    Select Room
                   </option>
-                  {projectsList.map((p) => (
+                  {roomTypesList.map((p) => (
                     <option key={p.id} value={p.name}>
                       {p.name}
                     </option>

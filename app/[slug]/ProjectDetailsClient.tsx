@@ -15,16 +15,23 @@ import {
   Car,
   Sparkles,
   ArrowLeft,
-  ZoomIn,
   Phone,
   Mail,
   User,
   Check,
   Loader2,
-  Calendar,
   IndianRupee,
-  FileCheck2,
-  Building2,
+  BedDouble,
+  Bath,
+  Maximize2,
+  Compass,
+  Tv,
+  Coffee,
+  Wind,
+  Wrench,
+  GlassWater,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
@@ -35,14 +42,29 @@ interface ProjectDetailsClientProps {
 }
 
 export default function ProjectDetailsClient({ project }: ProjectDetailsClientProps) {
-  const [activeFpIndex, setActiveFpIndex] = useState(0);
-  const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
+  // Parse images (supporting single image or array from db)
+  const images = React.useMemo(() => {
+    if (!project.image) return [SITE.assets.defaultProjectImage];
+    if (project.image.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(project.image);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error("Failed to parse room type images:", e);
+      }
+    }
+    return [project.image];
+  }, [project.image]);
+
+  const [currentImgIndex, setCurrentImgIndex] = useState(0);
 
   // Lead Form State
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [message, setMessage] = useState(`Interested in ${project.name}. Please share more details.`);
+  const [message, setMessage] = useState(`Interested in booking ${project.name}. Please confirm availability.`);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -68,7 +90,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          projectName: project.name,
+          roomTypeName: project.name,
           name,
           email,
           phone,
@@ -78,7 +100,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
 
       const json = await res.json();
       if (!res.ok) {
-        throw new Error(json.error || "Failed to submit enquiry.");
+        throw new Error(json.error || "Failed to submit booking request.");
       }
 
       setSuccess(true);
@@ -95,27 +117,31 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
   // Helper to map amenity names to icons
   const getAmenityIcon = (name: string) => {
     const term = name.toLowerCase();
-    if (term.includes("pool") || term.includes("swim")) return <Waves className="w-5 h-5 text-accent-gold" />;
-    if (term.includes("gym") || term.includes("fit")) return <Dumbbell className="w-5 h-5 text-accent-gold" />;
-    if (term.includes("club") || term.includes("lounge")) return <Home className="w-5 h-5 text-accent-gold" />;
-    if (term.includes("kid") || term.includes("play") || term.includes("child")) return <Smile className="w-5 h-5 text-accent-gold" />;
-    if (term.includes("garden") || term.includes("park") || term.includes("lawn") || term.includes("tree")) return <Trees className="w-5 h-5 text-accent-gold" />;
-    if (term.includes("security") || term.includes("cctv") || term.includes("guard")) return <ShieldCheck className="w-5 h-5 text-accent-gold" />;
-    if (term.includes("track") || term.includes("jog") || term.includes("walk")) return <Footprints className="w-5 h-5 text-accent-gold" />;
-    if (term.includes("car") || term.includes("park") || term.includes("garage")) return <Car className="w-5 h-5 text-accent-gold" />;
-    return <Sparkles className="w-5 h-5 text-accent-gold" />;
+    if (term.includes("tv") || term.includes("television") || term.includes("media")) return <Tv className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("kettle") || term.includes("coffee") || term.includes("tea")) return <Coffee className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("air condition") || term.includes("ac")) return <Wind className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("iron") || term.includes("board") || term.includes("laundry")) return <Wrench className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("water") || term.includes("mineral") || term.includes("drink")) return <GlassWater className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("pool") || term.includes("swim")) return <Waves className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("gym") || term.includes("fit")) return <Dumbbell className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("club") || term.includes("lounge")) return <Home className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("kid") || term.includes("play") || term.includes("child")) return <Smile className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("garden") || term.includes("park") || term.includes("lawn") || term.includes("tree")) return <Trees className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("security") || term.includes("cctv") || term.includes("guard")) return <ShieldCheck className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("track") || term.includes("jog") || term.includes("walk")) return <Footprints className="w-4 h-4 text-accent-gold" />;
+    if (term.includes("car") || term.includes("park") || term.includes("garage")) return <Car className="w-4 h-4 text-accent-gold" />;
+    return <Sparkles className="w-4 h-4 text-accent-gold" />;
   };
 
-  // Dynamic Navigation Links for Project Page
+  // Dynamic Navigation Links for Room Page
   const navLinks = [
     { label: "Overview", id: "overview" },
-    { label: "Highlights", id: "highlights" },
   ];
-  if (project.amenities && project.amenities.length > 0) {
-    navLinks.push({ label: "Amenities", id: "amenities" });
+  if (project.ratePlans && project.ratePlans.length > 0) {
+    navLinks.push({ label: "Rates & Plans", id: "rates" });
   }
-  if (project.gallery && project.gallery.length > 0) {
-    navLinks.push({ label: "Gallery", id: "gallery" });
+  if (project.amenities) {
+    navLinks.push({ label: "Amenities", id: "amenities" });
   }
 
   // Smooth scroll to enquiry form
@@ -137,20 +163,66 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
 
   return (
     <>
-      {/* Header Navbar with Custom Project Links */}
+      {/* Header Navbar with Custom Room Links */}
       <Navbar onOpenEnquiry={handleScrollToEnquiry} customLinks={navLinks} />
 
       {/* Hero Section */}
       <section className="relative h-[65vh] w-full min-h-[450px] overflow-hidden flex items-end">
-        {/* Background Image */}
+        {/* Background Image Carousel */}
         <div className="absolute inset-0 z-0">
-          <img
-            src={project.image}
-            alt={project.name}
-            className="w-full h-full object-cover"
-          />
+          {images.map((imgUrl, idx) => (
+            <div
+              key={idx}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                idx === currentImgIndex ? "opacity-100 z-10" : "opacity-0 z-0"
+              }`}
+            >
+              <img
+                src={imgUrl}
+                alt={`${project.name} - View ${idx + 1}`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
           {/* Overlay Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/40 z-20" />
+          
+          {/* Slider Controls */}
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => setCurrentImgIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))}
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white/80 hover:text-white transition-all cursor-pointer backdrop-blur-sm border border-white/10"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentImgIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1))}
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full bg-black/40 hover:bg-black/60 text-white/80 hover:text-white transition-all cursor-pointer backdrop-blur-sm border border-white/10"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+              
+              {/* Dot Indicators */}
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex space-x-2">
+                {images.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setCurrentImgIndex(idx)}
+                    className={`w-2 h-2 rounded-full transition-all ${
+                      idx === currentImgIndex ? "bg-accent-gold w-4" : "bg-white/40"
+                    }`}
+                    aria-label={`Go to slide ${idx + 1}`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         {/* Hero Info Content */}
@@ -160,23 +232,18 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
             href="/"
             className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 text-xs uppercase tracking-widest font-bold bg-white/10 backdrop-blur-md px-4 py-2 rounded-full transition-all hover:translate-x-[-4px]"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to Projects
+            <ArrowLeft className="w-4 h-4" /> Back to Rooms
           </Link>
 
           <div className="space-y-4 max-w-3xl">
             {/* Badges */}
             <div className="flex flex-wrap gap-2">
               <span className="bg-accent-gold text-primary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
-                {project.category === "plots" ? "Luxury Plots" : "Premium Apartments"}
+                Chanakya Resort Gaya
               </span>
-              {project.tag1 && (
+              {project.view && (
                 <span className="bg-black/40 text-accent-gold text-[10px] font-bold px-3 py-1 rounded-full border border-accent-gold/20 backdrop-blur-sm">
-                  {project.tag1}
-                </span>
-              )}
-              {project.tag2 && (
-                <span className="bg-black/40 text-white text-[10px] font-bold px-3 py-1 rounded-full border border-white/10 backdrop-blur-sm">
-                  {project.tag2}
+                  {project.view}
                 </span>
               )}
             </div>
@@ -189,7 +256,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
             {/* Location Info */}
             <p className="text-white/80 text-sm md:text-base font-medium flex items-center gap-2">
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-accent-gold animate-pulse" />
-              {project.location}
+              Sadar Hospital, Gaya, Bihar
             </p>
           </div>
         </div>
@@ -197,24 +264,54 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
 
       {/* Quick Specifications Bar */}
       <section className="relative z-20 max-w-7xl mx-auto w-full px-4 md:px-8 mt-[-30px]">
-        <div className="bg-white rounded-3xl shadow-xl border border-black/[0.04] p-5 sm:p-6 md:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {/* Typology */}
-          <div className="flex items-center gap-4 border-b border-black/[0.04] sm:border-b-0 sm:border-r border-black/[0.05] pb-4 sm:pb-0 pr-2">
+        <div className="bg-white rounded-3xl shadow-xl border border-black/[0.04] p-5 sm:p-6 md:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Room Size */}
+          <div className="flex items-center gap-4 border-r border-black/[0.05] pr-2">
             <div className="p-3.5 bg-bg-tan rounded-2xl flex-shrink-0">
-              <Building2 className="w-6 h-6 text-accent-gold-dark" />
+              <Maximize2 className="w-6 h-6 text-accent-gold-dark" />
             </div>
             <div>
               <span className="block text-[9px] uppercase tracking-wider text-text-muted font-bold">
-                Typology
+                Room Size
               </span>
               <span className="text-sm font-bold text-primary block mt-0.5">
-                {project.typology}
+                {project.size}
               </span>
             </div>
           </div>
  
-          {/* Pricing */}
-          <div className="flex items-center gap-4 border-b border-black/[0.04] lg:border-b-0 lg:border-r border-black/[0.05] pb-4 lg:pb-0 pr-2">
+          {/* Bed Type */}
+          <div className="flex items-center gap-4 lg:border-r border-black/[0.05] pr-2">
+            <div className="p-3.5 bg-bg-tan rounded-2xl flex-shrink-0">
+              <BedDouble className="w-6 h-6 text-accent-gold-dark" />
+            </div>
+            <div>
+              <span className="block text-[9px] uppercase tracking-wider text-text-muted font-bold">
+                Bed Config
+              </span>
+              <span className="text-sm font-bold text-primary block mt-0.5">
+                {project.bedType}
+              </span>
+            </div>
+          </div>
+ 
+          {/* Bathrooms */}
+          <div className="flex items-center gap-4 border-r border-black/[0.05] pr-2">
+            <div className="p-3.5 bg-bg-tan rounded-2xl flex-shrink-0">
+              <Bath className="w-6 h-6 text-accent-gold-dark" />
+            </div>
+            <div>
+              <span className="block text-[9px] uppercase tracking-wider text-text-muted font-bold">
+                Bathroom
+              </span>
+              <span className="text-sm font-bold text-primary block mt-0.5">
+                {project.bathrooms}
+              </span>
+            </div>
+          </div>
+ 
+          {/* Starting Price */}
+          <div className="flex items-center gap-4">
             <div className="p-3.5 bg-bg-tan rounded-2xl flex-shrink-0">
               <IndianRupee className="w-6 h-6 text-accent-gold-dark" />
             </div>
@@ -223,37 +320,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                 Starting Price
               </span>
               <span className="text-sm font-bold text-accent-gold-dark block mt-0.5">
-                {project.price}
-              </span>
-            </div>
-          </div>
- 
-          {/* RERA */}
-          <div className="flex items-center gap-4 border-b border-black/[0.04] sm:border-b-0 sm:border-r border-black/[0.05] pb-4 sm:pb-0 pr-2">
-            <div className="p-3.5 bg-bg-tan rounded-2xl flex-shrink-0">
-              <FileCheck2 className="w-6 h-6 text-accent-gold-dark" />
-            </div>
-            <div>
-              <span className="block text-[9px] uppercase tracking-wider text-text-muted font-bold">
-                RERA Number
-              </span>
-              <span className="text-sm font-bold text-primary block mt-0.5 select-all">
-                {project.rera}
-              </span>
-            </div>
-          </div>
- 
-          {/* Possession */}
-          <div className="flex items-center gap-4">
-            <div className="p-3.5 bg-bg-tan rounded-2xl flex-shrink-0">
-              <Calendar className="w-6 h-6 text-accent-gold-dark" />
-            </div>
-            <div>
-              <span className="block text-[9px] uppercase tracking-wider text-text-muted font-bold">
-                Possession Year
-              </span>
-              <span className="text-sm font-bold text-primary block mt-0.5">
-                {project.possession || "Contact Agent"}
+                ₹{project.startingPrice.toLocaleString("en-IN")} / night
               </span>
             </div>
           </div>
@@ -267,148 +334,93 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
           {/* Overview & Description */}
           <div id="overview" className="bg-white rounded-3xl p-6 md:p-8 border border-black/[0.04] shadow-sm space-y-6 scroll-mt-24">
             <h2 className="text-2xl font-bold font-serif text-primary border-b border-black/[0.04] pb-4">
-              Project Overview
+              Room Overview
             </h2>
             <div className="text-primary/80 text-sm leading-relaxed whitespace-pre-line font-medium space-y-4">
               {project.description ? (
                 project.description
               ) : (
-                `${SITE.brand.name} is delighted to present ${project.name} at ${project.location}. Designed for guests seeking refined comfort combined with ${project.typology}, this offering blends thoughtful amenities, serene surroundings, and warm hospitality to create an unforgettable stay experience.`
+                `${SITE.brand.name} is delighted to present the ${project.name} in Gaya, Bihar. Designed for guests seeking refined comfort, this room blends modern amenities, serene surroundings, and warm hospitality to create an unforgettable stay experience.`
               )}
             </div>
           </div>
 
-          {/* Key Highlights */}
-          <div id="highlights" className="bg-white rounded-3xl p-6 md:p-8 border border-black/[0.04] shadow-sm space-y-6 scroll-mt-24">
-            <h2 className="text-2xl font-bold font-serif text-primary border-b border-black/[0.04] pb-4">
-              Key Highlights
-            </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {project.highlights.map((hl: string, idx: number) => (
-                <li key={idx} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-accent-gold/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5 text-accent-gold-dark font-bold" />
+          {/* Rate Plans Section */}
+          {project.ratePlans && project.ratePlans.length > 0 && (
+            <div id="rates" className="bg-white rounded-3xl p-6 md:p-8 border border-black/[0.04] shadow-sm space-y-6 scroll-mt-24">
+              <h2 className="text-2xl font-bold font-serif text-primary border-b border-black/[0.04] pb-4">
+                Available Rate Plans
+              </h2>
+              <div className="space-y-4">
+                {project.ratePlans.map((plan: any, idx: number) => (
+                  <div key={idx} className="p-5 bg-bg-tan/20 border border-black/[0.05] rounded-2xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                      <h4 className="text-base font-bold text-primary">{plan.option}</h4>
+                      <ul className="mt-2 space-y-1.5">
+                        {(plan.details || []).map((detail: string, dIdx: number) => (
+                          <li key={dIdx} className="text-xs text-text-muted flex items-center gap-1.5 font-medium">
+                            <Check className="w-3.5 h-3.5 text-green-600" />
+                            {detail}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="text-left md:text-right flex flex-col md:items-end">
+                      <span className="text-xs text-text-muted line-through font-semibold">₹{plan.price.toLocaleString("en-IN")}</span>
+                      <span className="text-xl font-bold text-accent-gold-dark mt-0.5">₹{plan.discountedPrice.toLocaleString("en-IN")} <span className="text-xs text-text-muted font-semibold">/ night</span></span>
+                      <span className="text-[10px] text-text-muted font-bold mt-1">+ ₹{plan.taxesAndFees} Taxes & fees</span>
+                      <button
+                        onClick={() => {
+                          setMessage(`I want to book ${project.name} under the plan: ${plan.option}. Please confirm availability.`);
+                          handleScrollToEnquiry();
+                        }}
+                        className="mt-3 px-5 py-2.5 bg-primary hover:bg-primary/95 text-white font-bold text-xs rounded-xl transition-all shadow-md cursor-pointer w-full md:w-auto"
+                      >
+                        Select Plan
+                      </button>
+                    </div>
                   </div>
-                  <span className="text-xs font-semibold text-primary/95">{hl}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Amenities Grid */}
-          {project.amenities && project.amenities.length > 0 && (
+          {project.amenities && (
             <div id="amenities" className="bg-white rounded-3xl p-6 md:p-8 border border-black/[0.04] shadow-sm space-y-6 scroll-mt-24">
               <h2 className="text-2xl font-bold font-serif text-primary border-b border-black/[0.04] pb-4">
-                Lifestyle Amenities
+                Room Amenities & Facilities
               </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                {project.amenities.map((item: string, idx: number) => (
-                  <div
-                    key={idx}
-                    className="flex flex-col items-center justify-center p-5 bg-bg-tan/20 border border-black/[0.03] rounded-2xl text-center hover:shadow-md hover:border-accent-gold/20 transition-all duration-300 group"
-                  >
-                    <div className="p-3 bg-white rounded-xl shadow-sm border border-black/[0.03] group-hover:scale-105 transition-transform mb-3">
-                      {getAmenityIcon(item)}
+              
+              <div className="space-y-6">
+                {Object.entries(project.amenities).map(([category, list]: [string, any]) => {
+                  if (!Array.isArray(list) || list.length === 0) return null;
+                  const categoryLabels: Record<string, string> = {
+                    popular: "Popular with Guests",
+                    features: "Room Features",
+                    basic: "Basic Facilities",
+                    media: "Media and Entertainment",
+                    bathroom: "Bathroom Amenities"
+                  };
+                  return (
+                    <div key={category} className="space-y-3">
+                      <h4 className="text-xs font-bold text-accent-gold-dark uppercase tracking-wider">{categoryLabels[category] || category}</h4>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        {list.map((item: string, idx: number) => (
+                          <div
+                            key={idx}
+                            className="flex items-center gap-3 p-3 bg-bg-tan/10 border border-black/[0.02] rounded-xl font-semibold text-xs text-primary"
+                          >
+                            <div className="p-1.5 bg-white rounded shadow-sm flex-shrink-0">
+                              {getAmenityIcon(item)}
+                            </div>
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <span className="text-xs font-bold text-primary tracking-wide">
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Interactive Floor Plans */}
-          {project.floorPlans && project.floorPlans.length > 0 && (
-            <div className="bg-white rounded-3xl p-6 md:p-8 border border-black/[0.04] shadow-sm space-y-6">
-              <h2 className="text-2xl font-bold font-serif text-primary border-b border-black/[0.04] pb-4">
-                Floor Plans & Layouts
-              </h2>
-
-              {/* Floor plan tabs */}
-              <div className="flex flex-wrap gap-2 border-b border-black/[0.05] pb-4">
-                {project.floorPlans.map((fp: any, idx: number) => (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveFpIndex(idx)}
-                    className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer ${
-                      activeFpIndex === idx
-                        ? "bg-primary text-white shadow-md"
-                        : "bg-bg-tan/40 text-text-muted hover:bg-black/5 hover:text-primary"
-                    }`}
-                  >
-                    {fp.title}
-                  </button>
-                ))}
-              </div>
-
-              {/* Active floor plan showcase */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                {/* Meta details */}
-                <div className="md:col-span-4 space-y-4 text-center md:text-left">
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-widest text-text-muted block">
-                      Configuration
-                    </span>
-                    <h4 className="text-xl font-bold text-primary mt-1">
-                      {project.floorPlans[activeFpIndex]?.title}
-                    </h4>
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-widest text-text-muted block">
-                      Dimensions / Carpet Area
-                    </span>
-                    <span className="text-lg font-bold text-accent-gold-dark mt-1 block">
-                      {project.floorPlans[activeFpIndex]?.size}
-                    </span>
-                  </div>
-                  <button
-                    onClick={() => setLightboxUrl(project.floorPlans[activeFpIndex]?.image)}
-                    className="inline-flex items-center gap-2 bg-primary hover:bg-primary/95 text-white font-bold text-xs tracking-wider px-5 py-3 rounded-xl transition-all cursor-pointer"
-                  >
-                    <ZoomIn className="w-4 h-4" /> Expand Plan Layout
-                  </button>
-                </div>
-
-                {/* Plan Layout image */}
-                <div className="md:col-span-8 flex justify-center">
-                  <div
-                    onClick={() => setLightboxUrl(project.floorPlans[activeFpIndex]?.image)}
-                    className="relative max-w-md w-full aspect-[4/3] bg-bg-tan/20 border border-black/[0.06] rounded-2xl overflow-hidden flex items-center justify-center p-4 cursor-zoom-in hover:shadow-lg transition-shadow"
-                  >
-                    <img
-                      src={project.floorPlans[activeFpIndex]?.image}
-                      alt={project.floorPlans[activeFpIndex]?.title}
-                      className="max-h-full max-w-full object-contain"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Project Gallery Masonry Grid */}
-          {project.gallery && project.gallery.length > 0 && (
-            <div id="gallery" className="bg-white rounded-3xl p-6 md:p-8 border border-black/[0.04] shadow-sm space-y-6 scroll-mt-24">
-              <h2 className="text-2xl font-bold font-serif text-primary border-b border-black/[0.04] pb-4">
-                Media Gallery
-              </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {project.gallery.map((url: string, idx: number) => (
-                  <div
-                    key={idx}
-                    onClick={() => setLightboxUrl(url)}
-                    className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-black/[0.06] shadow-sm cursor-zoom-in group hover:shadow-md transition-shadow"
-                  >
-                    <img
-                      src={url}
-                      alt="Project Gallery"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
@@ -428,10 +440,10 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                 </div>
                 <div className="space-y-2">
                   <h3 className="text-lg font-bold font-serif text-primary">
-                    Request Submitted!
+                    Booking Request Sent!
                   </h3>
                   <p className="text-xs text-text-muted leading-relaxed px-4">
-                    Thank you for your interest in {project.name}. Our relationship manager will reach out shortly to provide brochures and schedule your private site tour.
+                    Thank you for your interest in {project.name}. Our front desk manager will reach out shortly to confirm availability and complete your booking.
                   </p>
                 </div>
                 <button
@@ -439,7 +451,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                   onClick={() => setSuccess(false)}
                   className="w-full py-3 bg-primary hover:bg-primary/95 text-white font-bold text-xs rounded-xl tracking-wider cursor-pointer"
                 >
-                  Request Another Callback
+                  Book Another Room
                 </button>
               </div>
             ) : (
@@ -447,10 +459,10 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
               <form onSubmit={handleEnquirySubmit} className="space-y-5">
                 <div className="space-y-1">
                   <h3 className="text-lg font-bold font-serif text-primary">
-                    Private Consultations
+                    Book Your Stay
                   </h3>
                   <p className="text-[11px] text-text-muted">
-                    Leave your contact details to request current floor plan layouts, availability lists, and private tours.
+                    Submit your details and preferences. Our reservations desk will contact you within minutes.
                   </p>
                 </div>
 
@@ -499,8 +511,8 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
 
                   <div className="relative">
                     <textarea
-                      rows={3}
-                      placeholder="Message..."
+                      rows={4}
+                      placeholder="Special Request or Preferred Date..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       className="w-full bg-bg-tan/30 border border-black/[0.08] rounded-xl px-4 py-3 text-xs text-primary focus:outline-none focus:border-accent-gold resize-none"
@@ -519,7 +531,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                       SUBMITTING...
                     </>
                   ) : (
-                    "REQUEST CALL BACK"
+                    "SUBMIT BOOKING REQUEST"
                   )}
                 </button>
               </form>
@@ -528,42 +540,11 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
         </div>
       </section>
 
-      {/* Lightbox / Overlay gallery image modal */}
-      {lightboxUrl && (
-        <div
-          onClick={() => setLightboxUrl(null)}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 cursor-zoom-out animate-fade-in"
-        >
-          <div className="relative max-w-5xl max-h-[90vh] w-full h-full flex items-center justify-center">
-            <img
-              src={lightboxUrl}
-              alt="Lightbox View"
-              className="max-h-full max-w-full object-contain rounded-xl shadow-2xl"
-            />
-            <button
-              onClick={() => setLightboxUrl(null)}
-              className="absolute top-4 right-4 bg-white/10 text-white hover:bg-white/20 p-2.5 rounded-full backdrop-blur-md transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Footer Section */}
-      <Footer singleProject={project} />
+      <Footer />
 
       {/* Sticky Call & Form Widgets */}
       <StickyWidgets onOpenEnquiry={handleScrollToEnquiry} />
     </>
-  );
-}
-
-// Simple absolute close SVG icon support without full package imports
-function X({ className }: { className?: string }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-    </svg>
   );
 }

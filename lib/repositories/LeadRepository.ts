@@ -9,7 +9,7 @@ export class LeadRepository {
   }
 
   async create(data: {
-    projectName: string;
+    roomTypeName: string;
     name: string;
     email: string;
     phone: string;
@@ -17,7 +17,7 @@ export class LeadRepository {
   }): Promise<Lead> {
     return prisma.lead.create({
       data: {
-        projectName: data.projectName,
+        roomTypeName: data.roomTypeName,
         name: data.name,
         email: data.email,
         phone: data.phone,

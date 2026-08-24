@@ -13,9 +13,9 @@ export default function LeadsTable({ leads }: LeadsTableProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedProject, setSelectedProject] = useState("all");
 
-  // Get unique project names for filter dropdown
+  // Get unique room names for filter dropdown
   const projectsList = useMemo(() => {
-    const names = new Set(leads.map((l) => l.projectName));
+    const names = new Set(leads.map((l) => l.roomTypeName));
     return Array.from(names).sort();
   }, [leads]);
 
@@ -30,7 +30,7 @@ export default function LeadsTable({ leads }: LeadsTableProps) {
         (lead.message && lead.message.toLowerCase().includes(query));
 
       const matchesProject =
-        selectedProject === "all" || lead.projectName === selectedProject;
+        selectedProject === "all" || lead.roomTypeName === selectedProject;
 
       return matchesSearch && matchesProject;
     });
@@ -38,10 +38,10 @@ export default function LeadsTable({ leads }: LeadsTableProps) {
 
   // CSV Export Utility
   const downloadCSV = () => {
-    const headers = ["Date", "Project Name", "Client Name", "Email", "Phone", "Message"];
+    const headers = ["Date", "Room Name", "Client Name", "Email", "Phone", "Message"];
     const rows = filteredLeads.map((lead) => [
       new Date(lead.createdAt).toLocaleString(),
-      lead.projectName,
+      lead.roomTypeName,
       lead.name,
       lead.email,
       lead.phone,
@@ -80,7 +80,7 @@ export default function LeadsTable({ leads }: LeadsTableProps) {
             />
           </div>
 
-          {/* Project filter */}
+          {/* Room filter */}
           <div className="relative min-w-[200px]">
             <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-text-muted pointer-events-none">
               <Filter className="w-3.5 h-3.5" />
@@ -90,7 +90,7 @@ export default function LeadsTable({ leads }: LeadsTableProps) {
               onChange={(e) => setSelectedProject(e.target.value)}
               className="w-full bg-bg-tan/40 border border-black/[0.08] rounded-xl pl-9 pr-4 py-2.5 text-xs text-primary focus:outline-none focus:border-accent-gold appearance-none cursor-pointer"
             >
-              <option value="all">All Projects</option>
+              <option value="all">All Rooms</option>
               {projectsList.map((name) => (
                 <option key={name} value={name}>
                   {name}
@@ -119,7 +119,7 @@ export default function LeadsTable({ leads }: LeadsTableProps) {
               <tr className="bg-bg-tan/30 border-b border-black/[0.05] text-[10px] uppercase tracking-wider text-text-muted font-bold">
                 <th className="px-6 py-4">Submission Date</th>
                 <th className="px-6 py-4">Client Contact</th>
-                <th className="px-6 py-4">Project Requested</th>
+                <th className="px-6 py-4">Room Requested</th>
                 <th className="px-6 py-4">Message Details</th>
               </tr>
             </thead>
@@ -161,7 +161,7 @@ export default function LeadsTable({ leads }: LeadsTableProps) {
                     </td>
                     <td className="px-6 py-4">
                       <span className="inline-flex px-3 py-1.5 rounded-lg bg-primary/5 border border-primary/10 text-primary font-bold">
-                        {lead.projectName}
+                        {lead.roomTypeName}
                       </span>
                     </td>
                     <td className="px-6 py-4 max-w-xs">
