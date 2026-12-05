@@ -95,7 +95,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
     setTilt({ x: 0, y: 0 });
 
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-center overflow-hidden bg-bg-light px-6 py-28 hero-gradient md:px-16 lg:flex-row lg:h-screen lg:items-center lg:px-24 lg:py-0">
+    <section className="hero-section relative min-h-screen w-full flex flex-col justify-center overflow-clip bg-bg-light px-5 pt-24 pb-12 hero-gradient sm:px-8 sm:pt-28 sm:pb-16 md:px-12 lg:flex-row lg:items-center lg:px-14 lg:pt-20 lg:pb-8 xl:px-20 xl:pt-24 xl:pb-12 2xl:px-24">
       {/* =========================================================
           EXISTING DESKTOP/THEME BACKGROUND
           PRESERVED
@@ -178,7 +178,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
           ONLY VISIBLE BELOW lg
       ========================================================== */}
 
-      <div className="relative z-20 mx-auto mb-12 w-full max-w-7xl lg:hidden">
+      <div className="relative z-20 mx-auto mb-8 sm:mb-10 w-full max-w-7xl lg:hidden">
 
         <div className="relative mx-auto w-full max-w-[520px] px-2 pb-8">
 
@@ -326,17 +326,17 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
           THIS IS THE DESKTOP STRUCTURE FROM YOUR ORIGINAL CODE.
       ========================================================== */}
 
-      <div className="relative z-20 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div className="relative z-20 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 2xl:gap-16 items-center">
 
         {/* =======================================================
             LEFT SIDE
             ORIGINAL DESKTOP CODE
         ======================================================== */}
 
-        <div className="lg:col-span-6 flex flex-col items-start space-y-6">
+        <div className="hero-left-col lg:col-span-6 flex flex-col items-start gap-4 sm:gap-5 xl:gap-6">
 
           <span
-            className={`hero-fade-up inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 backdrop-blur-sm px-3.5 py-1.5 text-primary font-extrabold text-[10px] md:text-xs tracking-[0.25em] uppercase font-sans shadow-sm ${mounted ? "hero-fade-up-in" : ""
+            className={`hero-fade-up inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 backdrop-blur-sm px-3.5 py-1.5 text-primary font-extrabold text-[10px] xl:text-xs tracking-[0.25em] uppercase font-sans shadow-sm ${mounted ? "hero-fade-up-in" : ""
               }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-accent-gold" />
@@ -345,21 +345,21 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
           </span>
 
           <h1
-            className={`hero-fade-up hero-fade-up-delay-1 text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight font-serif leading-[1.08] bg-gradient-to-br from-primary via-primary to-accent-gold-dark bg-clip-text text-transparent [text-wrap:balance] ${mounted ? "hero-fade-up-in" : ""
+            className={`hero-headline hero-fade-up hero-fade-up-delay-1 text-3xl sm:text-4xl lg:text-[40px] xl:text-[48px] 2xl:text-[54px] font-extrabold tracking-tight font-serif leading-[1.08] bg-gradient-to-br from-primary via-primary to-accent-gold-dark bg-clip-text text-transparent [text-wrap:balance] ${mounted ? "hero-fade-up-in" : ""
               }`}
           >
             {SITE.hero.headline}
           </h1>
 
           <p
-            className={`hero-fade-up hero-fade-up-delay-2 text-text-main/90 text-xs sm:text-sm md:text-base leading-relaxed font-medium max-w-xl ${mounted ? "hero-fade-up-in" : ""
+            className={`hero-subheadline hero-fade-up hero-fade-up-delay-2 text-text-main/90 text-xs sm:text-sm xl:text-base leading-relaxed font-medium max-w-xl ${mounted ? "hero-fade-up-in" : ""
               }`}
           >
             {SITE.hero.subheadline}
           </p>
 
           <div
-            className={`hero-fade-up hero-fade-up-delay-3 flex flex-wrap items-center gap-2.5 pt-1 w-full ${mounted ? "hero-fade-up-in" : ""
+            className={`hero-fade-up hero-fade-up-delay-3 flex flex-wrap items-center gap-2 xl:gap-2.5 pt-0.5 w-full ${mounted ? "hero-fade-up-in" : ""
               }`}
           >
             {SITE.hero.features.map((feature) => {
@@ -371,7 +371,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
               return (
                 <div
                   key={feature.label}
-                  className="group flex items-center gap-2 rounded-full border border-primary/10 bg-white/60 backdrop-blur-sm pl-2 pr-3.5 py-2 shadow-sm transition-all duration-300 hover:bg-white hover:border-primary/25 hover:-translate-y-0.5 hover:shadow-md"
+                  className="group flex items-center gap-2 rounded-full border border-primary/10 bg-white/60 backdrop-blur-sm pl-1.5 pr-3 py-1.5 xl:pl-2 xl:pr-3.5 xl:py-2 shadow-sm transition-all duration-300 hover:bg-white hover:border-primary/25 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <span className="flex items-center justify-center w-6 h-6 rounded-full bg-accent-gold/15 group-hover:bg-accent-gold/25 transition-colors">
                     <Icon className="w-3.5 h-3.5 text-accent-gold-dark" />
@@ -386,7 +386,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
           </div>
 
           <div
-            className={`hero-fade-up hero-fade-up-delay-3 flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto pt-2 ${mounted ? "hero-fade-up-in" : ""
+            className={`hero-fade-up hero-fade-up-delay-3 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 xl:gap-3.5 w-full sm:w-auto pt-0.5 xl:pt-2 ${mounted ? "hero-fade-up-in" : ""
               }`}
           >
             {SITE.hero.ctaButtons.map((cta) => {
@@ -401,8 +401,8 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
                   }
                   className={
                     isPrimary
-                      ? "hero-shine group relative overflow-hidden w-full sm:w-auto justify-center px-6 py-3.5 bg-primary hover:bg-primary-hover text-white font-extrabold text-[10px] uppercase tracking-widest rounded-lg transition-all duration-300 shadow-lg shadow-primary/25 flex items-center space-x-2 cursor-pointer hover:scale-[1.03] hover:shadow-xl hover:shadow-primary/30"
-                      : "group relative w-full sm:w-auto justify-center px-6 py-3.5 bg-white/80 hover:bg-white text-primary border border-primary/20 hover:border-primary/40 font-extrabold text-[10px] uppercase tracking-widest rounded-lg transition-all duration-300 flex items-center space-x-2 cursor-pointer shadow-sm hover:scale-[1.03] hover:shadow-md"
+                      ? "hero-shine group relative overflow-hidden w-full sm:w-auto justify-center whitespace-nowrap px-3.5 py-2.5 xl:px-6 xl:py-3.5 bg-primary hover:bg-primary-hover text-white font-extrabold text-[10px] uppercase tracking-wider xl:tracking-widest rounded-lg transition-all duration-300 shadow-lg shadow-primary/25 flex items-center space-x-2 cursor-pointer hover:scale-[1.03] hover:shadow-xl hover:shadow-primary/30"
+                      : "group relative w-full sm:w-auto justify-center whitespace-nowrap px-3.5 py-2.5 xl:px-6 xl:py-3.5 bg-white/80 hover:bg-white text-primary border border-primary/20 hover:border-primary/40 font-extrabold text-[10px] uppercase tracking-wider xl:tracking-widest rounded-lg transition-all duration-300 flex items-center space-x-2 cursor-pointer shadow-sm hover:scale-[1.03] hover:shadow-md"
                   }
                 >
                   {cta.label.includes("Book") ? (
@@ -424,10 +424,10 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
           </div>
 
           <div
-            className={`hero-fade-up hero-fade-up-delay-4 glass-card-light rounded-xl p-4 md:p-5 w-full max-w-xl shadow-sm border border-white/60 ${mounted ? "hero-fade-up-in" : ""
+            className={`hero-locations hero-fade-up hero-fade-up-delay-4 glass-card-light rounded-xl p-3.5 sm:p-4 xl:p-5 w-full max-w-xl shadow-sm border border-white/60 ${mounted ? "hero-fade-up-in" : ""
               }`}
           >
-            <span className="block text-[9px] font-extrabold tracking-widest text-accent-gold-dark uppercase mb-2.5">
+            <span className="block text-[9px] font-extrabold tracking-widest text-accent-gold-dark uppercase mb-2 xl:mb-2.5">
               {SITE.hero.locationsTitle}
             </span>
 
@@ -454,12 +454,12 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
             ORIGINAL DESKTOP VISUAL
         ======================================================== */}
 
-        <div className="lg:col-span-6 w-full flex items-center justify-center">
-
-          <div
-            className={`hero-fade-in relative w-full pb-10 pr-8 sm:pb-14 sm:pr-14 ${mounted ? "hero-fade-in-in" : ""
-              }`}
-          >
+        <div className="hero-right-col hidden lg:flex lg:col-span-6 w-full items-center justify-center">
+          <div className="hero-right-viewport w-full flex items-center justify-center">
+            <div
+              className={`hero-visual-wrap hero-fade-in relative w-full max-w-[520px] xl:max-w-none pb-10 pr-8 xl:pb-14 xl:pr-14 ${mounted ? "hero-fade-in-in" : ""
+                }`}
+            >
 
             {/* Ambient shadow */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] aspect-[4/3] rounded-[3rem] bg-primary/15 blur-3xl -z-10" />
@@ -614,6 +614,7 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
                 </span>
               </div>
             )}
+            </div>
           </div>
         </div>
       </div>
@@ -888,6 +889,47 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
 
         .hero-shine:hover::after {
           left: 125%;
+        }
+
+        @media (min-width: 1024px) and (max-height: 820px) {
+          .hero-section {
+            padding-top: 5rem;
+            padding-bottom: 1.5rem;
+          }
+
+          .hero-left-col {
+            gap: 0.75rem;
+          }
+
+          .hero-headline {
+            font-size: clamp(1.85rem, 5.2vh, 2.75rem);
+          }
+
+          .hero-subheadline {
+            font-size: 0.875rem;
+            line-height: 1.45;
+          }
+
+          .hero-locations {
+            padding: 0.75rem 1rem;
+          }
+
+          .hero-right-col {
+            align-self: stretch;
+            align-items: flex-start;
+          }
+
+          .hero-right-viewport {
+            position: sticky;
+            top: 4.25rem;
+            height: calc(100vh - 4.25rem);
+          }
+
+          .hero-visual-wrap {
+            max-width: min(100%, 72vh);
+            padding-bottom: 2.25rem;
+            padding-right: 1.75rem;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
