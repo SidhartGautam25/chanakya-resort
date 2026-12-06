@@ -60,14 +60,6 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
     ] || Sparkles
     : Sparkles;
 
-  const badgeFeature2 = SITE.hero.features[1];
-
-  const BadgeIcon2 = badgeFeature2
-    ? featureIcons[
-    badgeFeature2.icon as keyof typeof featureIcons
-    ] || ShieldCheck
-    : ShieldCheck;
-
   const locationsCount = SITE.hero.locations?.length || 0;
 
   const nextIndex =
@@ -480,32 +472,6 @@ export default function Hero({ onOpenEnquiry }: HeroProps) {
 
               {/* Sheen */}
               <div className="hero-sheen absolute inset-0 pointer-events-none" />
-
-              {/* First badge */}
-              {badgeFeature && (
-                <div className="absolute top-4 left-4 z-30 flex items-center gap-2 rounded-full bg-white/85 backdrop-blur-md px-3.5 py-2 shadow-lg">
-                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-accent-gold/20">
-                    <BadgeIcon className="w-3.5 h-3.5 text-accent-gold-dark" />
-                  </span>
-
-                  <span className="text-[9px] font-extrabold tracking-widest uppercase text-primary">
-                    {badgeFeature.label}
-                  </span>
-                </div>
-              )}
-
-              {/* Second badge */}
-              {badgeFeature2 && (
-                <div className="hidden sm:flex absolute top-4 right-4 z-30 items-center gap-2 rounded-full bg-white/85 backdrop-blur-md px-3.5 py-2 shadow-lg">
-                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-accent-gold/20">
-                    <BadgeIcon2 className="w-3.5 h-3.5 text-accent-gold-dark" />
-                  </span>
-
-                  <span className="text-[9px] font-extrabold tracking-widest uppercase text-primary">
-                    {badgeFeature2.label}
-                  </span>
-                </div>
-              )}
 
               {/* Progress */}
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-30 w-2/3 max-w-[220px]">
