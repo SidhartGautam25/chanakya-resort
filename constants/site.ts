@@ -22,8 +22,8 @@ export const SITE = {
   },
 
   contact: {
-    phone: "9876543210",
-    phoneDisplay: "+91 98765 43210",
+    phone: "9122202140",
+    phoneDisplay: "+91 9122202140",
     countryCode: "91",
     email: "reservations@chanakyaresort.com",
     address: {
